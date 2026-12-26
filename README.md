@@ -1,6 +1,6 @@
 # Unity Toolkit
 
-Two independent Unity packages and a project template in one repository. Each one lives in its own folder under `Packages/`, has its own `package.json`, assemblies and version, and neither depends on the other.
+Two independent Unity packages and two project templates in one repository. Each package lives in its own folder under `Packages/`, has its own `package.json`, assemblies and version, and neither depends on the other.
 
 | Package | Folder | What it is | Needs |
 |---|---|---|---|
@@ -26,15 +26,23 @@ Each package is tagged separately as `<package>/<version>`, for example `flow/1.
 "com.xoggas.flow": "https://github.com/Xoggas/unity-toolkit.git?path=/Packages/com.xoggas.flow#flow/1.2.0"
 ```
 
-## Project template
+## Project templates
 
-[`Templates/com.xoggas.template.universal-2d`](Templates/com.xoggas.template.universal-2d) is a Unity Hub template for Unity 6000.6: Universal 2D (URP) with both packages above plus VContainer, UniTask, R3, ObservableCollections, NuGetForUnity, Newtonsoft.Json, Alchemy and LitMotion, and Newtonsoft converters for R3 and ObservableCollections. Build and install it with:
+Unity Hub templates for Unity 6000.6:
+
+| Template | Folder | Based on |
+|---|---|---|
+| **Universal 2D (Xoggas)** | [`Templates/com.xoggas.template.universal-2d`](Templates/com.xoggas.template.universal-2d) | Unity's Universal 2D (URP with the 2D Renderer) |
+| **Universal 3D (Xoggas)** | [`Templates/com.xoggas.template.universal-3d`](Templates/com.xoggas.template.universal-3d) | Unity's 3D URP |
+
+Each has both packages above plus VContainer, UniTask, R3, ObservableCollections, NuGetForUnity, Newtonsoft.Json, Alchemy and LitMotion, and Newtonsoft converters for R3 and ObservableCollections. Build and install them with:
 
 ```powershell
 ./Templates/pack.ps1 -Install
+./Templates/pack.ps1 -Template com.xoggas.template.universal-3d -Install
 ```
 
-See its [README](Templates/com.xoggas.template.universal-2d/README.md) for details.
+The first command installs the 2D template, the second the 3D one. See each template's README for details.
 
 ## History
 
